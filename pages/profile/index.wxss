@@ -198,13 +198,11 @@ page {
 
 .habit-row-status {
   font-size: 20rpx;
-  padding: 0 16rpx;
-  height: 32rpx;
-  line-height: 32rpx;
+  padding: 4rpx 14rpx;
+  line-height: 1.4;
   border-radius: 9999rpx;
-  display: inline-block;
   text-align: center;
-  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .habit-row-status.active {
