@@ -156,11 +156,12 @@
   ></view>
 
   <!-- 心得底部弹窗 -->
-  <view class="note-sheet {{showNoteSheet ? 'show' : ''}} {{noteExpanded ? 'expanded' : ''}}">
-    <view class="note-handle" bindtap="onNoteToggleExpand"></view>
-    <view class="note-body">
+  <view class="note-sheet {{showNoteSheet ? 'show' : ''}} {{noteExpanded ? 'expanded' : ''}}" bindtap="onNoteToggleExpand">
+    <view class="note-handle"></view>
+    <text class="note-hint">点击展开记录今天的心得 ✦</text>
+    <view class="note-body" catchtap="">
       <text class="note-title">记录今天的心得</text>
-      <text class="note-sub">点击其他区域可跳过</text>
+      <text class="note-sub">点击横线可收起</text>
       <view class="note-input-wrap" catchtap="">
         <textarea
           class="note-input"
