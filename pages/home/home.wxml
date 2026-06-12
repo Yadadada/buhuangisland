@@ -132,7 +132,7 @@
       </view>
 
       <!-- Bottom padding for tab bar -->
-      <view style="height: 120rpx;"></view>
+      <view style="height: 180rpx;"></view>
     </scroll-view>
   </view>
 
@@ -156,32 +156,34 @@
   ></view>
 
   <!-- 心得底部弹窗 -->
-  <view class="note-sheet {{showNoteSheet ? 'show' : ''}}">
-    <view class="note-handle"></view>
-    <text class="note-title">记录今天的心得</text>
-    <text class="note-sub">点击其他区域可跳过</text>
-    <view class="note-input-wrap" catchtap="">
-      <textarea
-        class="note-input"
-        placeholder="今天感觉怎么样？有什么收获？"
-        placeholder-class="note-ph"
-        value="{{noteText}}"
-        bindinput="onNoteInput"
-        maxlength="200"
-        auto-height
-        focus="{{showNoteSheet}}"
-      ></textarea>
-      <text class="note-count">{{noteText.length}}/200</text>
-    </view>
-    <view class="note-actions">
-      <view class="note-skip-btn" catchtap="onNoteSkip">
-        <text class="note-skip-text">跳过</text>
+  <view class="note-sheet {{showNoteSheet ? 'show' : ''}} {{noteExpanded ? 'expanded' : ''}}">
+    <view class="note-handle" bindtap="onNoteToggleExpand"></view>
+    <view class="note-body">
+      <text class="note-title">记录今天的心得</text>
+      <text class="note-sub">点击其他区域可跳过</text>
+      <view class="note-input-wrap" catchtap="">
+        <textarea
+          class="note-input"
+          placeholder="今天感觉怎么样？有什么收获？"
+          placeholder-class="note-ph"
+          value="{{noteText}}"
+          bindinput="onNoteInput"
+          maxlength="200"
+          auto-height
+          focus="{{noteExpanded}}"
+        ></textarea>
+        <text class="note-count">{{noteText.length}}/200</text>
       </view>
-      <view
-        class="note-save-btn {{noteText.trim() ? '' : 'disabled'}}"
-        catchtap="onNoteSave"
-      >
-        <text class="note-save-text">保存心得 ✦</text>
+      <view class="note-actions">
+        <view class="note-skip-btn" catchtap="onNoteSkip">
+          <text class="note-skip-text">跳过</text>
+        </view>
+        <view
+          class="note-save-btn {{noteText.trim() ? '' : 'disabled'}}"
+          catchtap="onNoteSave"
+        >
+          <text class="note-save-text">保存心得 ✦</text>
+        </view>
       </view>
     </view>
   </view>

@@ -28,6 +28,7 @@ Page({
     celebrateText: '',
     particles: [],
     showNoteSheet: false,
+    noteExpanded: false,
     noteText: '',
     showBirthdayWish: false,
   },
@@ -337,7 +338,7 @@ Page({
       // Save checkin id and show note sheet after animation settles
       this._pendingNoteCheckinId = res.data.checkin_id;
       setTimeout(() => {
-        this.setData({ showNoteSheet: true, noteText: '' });
+        this.setData({ showNoteSheet: true, noteExpanded: false, noteText: '' });
       }, 600);
     } catch (err) {
       console.error('checkin error', err);
@@ -478,8 +479,12 @@ Page({
   },
 
   onNoteSkip() {
-    this.setData({ showNoteSheet: false, noteText: '' });
+    this.setData({ showNoteSheet: false, noteExpanded: false, noteText: '' });
     this._pendingNoteCheckinId = '';
+  },
+
+  onNoteToggleExpand() {
+    this.setData({ noteExpanded: !this.data.noteExpanded });
   },
 
   async onNoteSave() {
@@ -493,7 +498,7 @@ Page({
     } catch (e) {
       // silent fail — note is optional
     }
-    this.setData({ showNoteSheet: false, noteText: '' });
+    this.setData({ showNoteSheet: false, noteExpanded: false, noteText: '' });
     this._pendingNoteCheckinId = '';
     wx.showToast({ title: '心得已记录 ✦', icon: 'none', duration: 1500 });
   },
