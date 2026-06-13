@@ -455,10 +455,13 @@ Page({
       angle: (i / 12) * 360,
       color: ['#3DD8C4','#F5C842','#FF7B5C','#9B8EFF','#4CD97B'][i % 5],
     }));
+    console.log('[celebrate] fired, habit:', habit && habit.name, 'streak:', habit && habit.streak);
     this.setData({
       showCelebrate: true,
       celebrateText: `+1 层 · 已坚持 ${(habit.streak || 0) + 1} 天`,
       particles,
+    }, () => {
+      console.log('[celebrate] setData done, showCelebrate=', this.data.showCelebrate, 'text=', this.data.celebrateText);
     });
     setTimeout(() => this.setData({ showCelebrate: false }), 2200);
   },

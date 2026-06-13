@@ -3,9 +3,18 @@
   "libVersion": "trial",
   "packOptions": {
     "ignore": [
-      { "type": "folder", "value": "backend" },
-      { "type": "folder", "value": "docs" },
-      { "type": "folder", "value": ".cloudbase" }
+      {
+        "value": "backend",
+        "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": ".cloudbase",
+        "type": "folder"
+      }
     ],
     "include": []
   },
@@ -40,6 +49,6 @@
     "tabIndent": "auto",
     "tabSize": 2
   },
-  "appid": "wxa64525495cf75f64",
+  "appid": "wxf9af64d9de5b9a89",
   "simulatorPluginLibVersion": {}
 }
